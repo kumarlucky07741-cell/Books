@@ -1,11 +1,12 @@
 import {Router} from 'express';
 import { handleAddBook,handleGetSngleBook,handleGetBooks,handleDeleteAllBook,handleEditBook ,handleDeleteIdBook } from '../controller/book-controller.js';
+import {isAuthenticated} from "../middleware/auth-middleware.js"
 const router=Router();
-router.get("/get-all",(handleGetBooks));
-router.get("/get/:id",(handleGetSngleBook));
-router.post("/add-book",(handleAddBook));
-router.put("/edit-book/:id",(handleEditBook));
-router.delete("/delete-book/:id",(handleDeleteIdBook));
-router.delete("/delete-all-book",(handleDeleteAllBook));
+router.get("/get-all",isAuthenticated,(handleGetBooks));
+router.get("/get/:id",isAuthenticated,(handleGetSngleBook));
+router.post("/add-book",isAuthenticated,(handleAddBook));
+router.put("/edit-book/:id",isAuthenticated,(handleEditBook));
+router.delete("/delete-book/:id",isAuthenticated,(handleDeleteIdBook));
+router.delete("/delete-all-book",isAuthenticated,(handleDeleteAllBook));
 
  export default router;

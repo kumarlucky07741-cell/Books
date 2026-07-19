@@ -1,7 +1,29 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
 
 const Navbaar = () => {
+  const navigate=useNavigate()
+
+  const handleLogout = async () => {
+  
+    const res = await fetch("http://localhost:5000/api/user/logout", {
+      method: "POST",
+      credentials: "include", // Cookie bhejne ke liye
+    });
+
+    const data = await res.json();
+    console.log(data)
+
+    if (data.success) {
+      alert(data.message);
+
+      // LocalStorage me kuch save hai to hata do
+      localStorage.removeItem("user");
+
+      // Login page par bhej do
+      navigate("/login")
+    }}
   return (
     <>
     <nav className="navbar  navbar-expand-lg bg-dark">
@@ -20,8 +42,7 @@ const Navbaar = () => {
         <input className="form-control me-2" name='search' type="search" placeholder="Search" aria-label="Search"/>
         <button className="btn btn-outline-light" type="submit">Search</button>
       </form>
-   
-    <Link className="nav-link text-light m-2 fw-bold" to="/add-book">Logout</Link>
+   <button onClick={handleLogout}>LogOut</button>
 
     </div>
   </div>

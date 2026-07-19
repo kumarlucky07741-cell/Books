@@ -6,6 +6,8 @@ const Home = () => {
     const fetchData=async()=>{
         const response=await fetch("http://localhost:5000/api/v1/get-all",{
             method:"GET",
+         credentials:"include",
+            
         });
         const result =await response.json();
         setData(result.data);
@@ -13,6 +15,8 @@ const Home = () => {
     const deleteBook=async(id)=>{
         const response=await fetch(`http://localhost:5000/api/v1/delete-book/${id}`,{
             method:"DELETE",
+            credentials:"include",
+
         });
         const result =await response.json();
         console.log(result);
